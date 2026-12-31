@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../content/site";
+---
+
+<BaseLayout
+  title={`${site.name} | Stage Actor`}
+  description={site.description}
+>
+  <header class="hero" id="top">
+    <p class="eyebrow">Stage actor</p>
+    <h1>{site.name}</h1>
+  </header>
+
+  <nav aria-label="Primary navigation">
+    <a href="#about">About</a>
+    <a href="#headshots">Headshots</a>
+    <a href="#performance">Performance</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main id="main-content">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <p>Professional information will be added after content review.</p>
+    </section>
+
+    <section id="headshots" aria-labelledby="headshots-heading">
+      <h2 id="headshots-heading">Headshots</h2>
+      <p>Approved headshots and production photos will be placed here.</p>
+    </section>
+
+    <section id="performance" aria-labelledby="performance-heading">
+      <h2 id="performance-heading">Performance</h2>
+      <p>Performance credits and approved video embeds will be placed here.</p>
+    </section>
+
+    <section id="reviews" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">Reviews</h2>
+      <p>Approved reviews will be placed here.</p>
+    </section>
+
+    <section id="resume" aria-labelledby="resume-heading">
+      <h2 id="resume-heading">Resume</h2>
+      <p>The reviewed resume will be available here and as a PDF download.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>Contact information will be added after review.</p>
+    </section>
+  </main>
+</BaseLayout>
