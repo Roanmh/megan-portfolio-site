@@ -58,6 +58,7 @@ Mark preview and staging URLs `noindex`.
 - Read the current frame before building from it. Do not change your frames or approved frames without asking.
 - Keep content separate from markup, pass plain data to components and share CSS variables so React can be added cleanly.
 - Never push directly to `main` or `production`.
+- Every design, spike or decision issue must update this plan and any related documentation with its outcome before it is done. Include this step in the issue.
 
 ## Phases
 
