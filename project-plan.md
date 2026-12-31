@@ -18,7 +18,7 @@ Build a custom single-page portfolio for Megan, a stage theater actor, replacing
 
 ## Build
 
-- **Stack:** Astro with static output on Cloudflare Workers. Keep React available as an escape hatch; add it only if needed and approved.
+- **Stack:** Astro with build-time static output on Cloudflare Workers static assets, without a per-request Worker script. Keep React available as an escape hatch; add it only if needed and approved.
 - **Screens:** Design mobile first. Check widths of 360, 390, 768, 1024, 1440 and 1920 px, plus short landscape.
 - **Accessibility:** Check keyboard and screen-reader navigation, contrast, image alternatives and video captions.
 - **Speed:** Target LCP ≤ 2.5s, INP ≤ 200ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Use lab tests as an early check when field data is insufficient.
@@ -50,7 +50,10 @@ Test these requirements with the existing resume before committing to the approa
 
 A new Worker requires an initial deployment before `wrangler versions upload` can be used. Bootstrap it separately before connecting the live domain; confirm the release and rollback flow during the proof of concept.
 
-Mark preview and staging URLs `noindex`.
+Protect preview and staging URLs with Cloudflare access controls instead of
+adding `noindex`. Before publishing, the owner must verify protection for all
+staging, workers.dev, and version-preview URLs, or disable any URL that cannot
+be protected. Until then, previews may be publicly accessible and indexable.
 
 ## Agent rules
 
@@ -88,7 +91,8 @@ You approve each phase. Resume work can run alongside design.
 - [ ] Check for domain email and copy MX and other DNS records before changing nameservers.
 - [ ] Map old Wix URLs to relevant retained content; decide redirects and exceptions, including `/resume`.
 - [ ] Set permanent redirects for moved URLs and keep them for at least a year.
-- [ ] Set the `www`/apex redirect.
+- [ ] Connect `www` and apex so both reach the same site; choose the canonical
+  host and set any `www`/apex redirect.
 - [ ] Confirm Cloudflare crawler settings and submit the sitemap.
 
 ## Still open
