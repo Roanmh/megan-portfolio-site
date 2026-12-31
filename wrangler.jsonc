@@ -1,14 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "megan-portfolio-site",
-  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": true
-  },
-  "vars": {
-    "PRODUCTION_HOST": "meganarseneau.com"
+    "directory": "./dist"
   }
 }
