@@ -18,9 +18,16 @@ test("preview pages are noindex and static assets are cached", async ({ request 
   expect(page.headers()["cache-control"]).toBe("no-cache");
   expect(await page.text()).not.toContain('content="index,follow"');
 
-  const asset = await request.get("/favicon.svg");
+  const asset = await request.get("/robots.txt");
   expect(asset.headers()["cache-control"]).toBe("public, max-age=86400");
   expect(asset.headers()["x-robots-tag"]).toBe("noindex");
+
+  const production = await request.get("/", { headers: { Host: "meganarseneau.com" } });
+  expect(production.headers()["x-robots-tag"]).toBeUndefined();
+
+  const missing = await request.get("/missing");
+  expect(missing.status()).toBe(404);
+  expect(missing.headers()["x-robots-tag"]).toBe("noindex");
 });
 
 test("production remains indexable and PDF responses revalidate", async () => {
